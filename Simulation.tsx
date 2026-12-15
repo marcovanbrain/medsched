@@ -1,9 +1,10 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {HeartPulse,MessagesSquare,CalendarDays,MapPin,Check,Pause,Play,RotateCcw,SkipForward,ChevronRight,Clock3,Building2,UserRound,ClipboardCheck,Stethoscope,CheckCircle2,Bot} from 'lucide-react'
 import './simulation.css'
+import {journeys} from './journeys'
 
 type Event = [stage:number, time:string, actor:string, message:string, status:string]
-type Story = {title:string,patient:string,doctor:string,area:string,place:string,slot:string,events:Event[]}
+type Story = {title:string,patient:string,doctor:string,area:string,place:string,slot?:string,events:Event[],id?:string,panel?:string,stages?:string[]}
 const bot='MedSched', user='Paciente', desk='Recepção', doc='Consultório'
 const stories:Story[]=[
  {title:'Primeira consulta',patient:'Ana Martins',doctor:'Dra. Helena Costa',area:'Clínica geral',place:'Unidade Centro',slot:'Quarta · 09:00',events:[
@@ -43,12 +44,17 @@ const stories:Story[]=[
  [4,'Qui · 16:30',desk,'Senha C004, por favor, siga para a sala 5.','Em atendimento · Sala 5'],
  [5,'Qui · 16:54',doc,'Atendimento finalizado. Nenhum horário foi duplicado.','Atendimento concluído']]}
 ]
-const stages=['Solicitação','Escolha de horário','Confirmação','Check-in e fila','Consulta','Conclusão']
+stories.push(...journeys)
+const defaultStages=['Solicitação','Escolha de horário','Confirmação','Check-in e fila','Consulta','Conclusão']
+const identifiers=stories.map((s,n)=>s.id||['consulta','reagendamento','ocupado'][n])
+const initial=Math.max(0,identifiers.indexOf(new URLSearchParams(location.search).get('cenario')||''))
 const icons=[MessagesSquare,Clock3,CalendarDays,ClipboardCheck,Stethoscope,CheckCircle2]
 export default function Simulation(){
- const [scenario,setScenario]=useState(0),[index,step]=useState(0),[playing,play]=useState(true),[speed,rate]=useState(1)
+ const [scenario,setScenario]=useState(initial),[index,step]=useState(0),[playing,play]=useState(true),[speed,rate]=useState(1)
  const story=stories[scenario],events=story.events,[stage,time,actor,,status]=events[index],last=index===events.length-1
+ const stages=story.stages||defaultStages
  const feed=useRef<HTMLDivElement>(null)
+ useEffect(()=>{history.replaceState(null,'','?simulacao&cenario='+identifiers[scenario])},[scenario])
  function start(n:number){setScenario(n);step(0);play(true)}
  function next(){if(last)start((scenario+1)%stories.length);else step(index+1)}
  useEffect(()=>{
@@ -60,23 +66,24 @@ export default function Simulation(){
  const initials=story.patient.split(' ').map(x=>x[0]).join('')
  return <div className="oz">
  <header><b><HeartPulse size={26}/> MedSched</b><a href="/">Ver agenda <ChevronRight size={16}/></a></header>
- <main><div className="ozTitle"><div><small>SIMULAÇÃO AUTOMÁTICA</small><h1>Da conversa à consulta</h1></div>
+ <main><div className="ozTitle"><div><small>SIMULAÇÃO AUTOMÁTICA · {scenario+1} DE {stories.length}</small><h1>MedSched em ação</h1></div>
  <div className="ozControls"><button onClick={()=>play(!playing)}>{playing?<Pause/>:<Play/>}{playing?'Pausar':'Continuar'}</button>
  <button aria-label="Avançar uma mensagem" title="Avançar" onClick={next}><SkipForward/></button>
  <button aria-label="Reiniciar cenário" title="Reiniciar cenário" onClick={()=>start(scenario)}><RotateCcw/></button>
  <select aria-label="Velocidade" value={speed} onChange={e=>rate(Number(e.target.value))}>{[0.5,1,2,4].map(x=><option key={x} value={x}>{String(x).replace('.',',')}×</option>)}</select></div></div>
- <p>Todos os participantes são virtuais. As conversas são roteirizadas e não criam agendamentos reais.</p>
+ <p>Todos os participantes e dados são fictícios. Os roteiros não geram registros, mensagens, chamadas ou cobranças reais.</p>
  <nav aria-label="Cenários">{stories.map((s,n)=><button key={s.title} aria-pressed={n===scenario} onClick={()=>start(n)}>{s.title}</button>)}</nav>
+ <select className="ozPicker" aria-label="Selecionar cenário" value={scenario} onChange={e=>start(Number(e.target.value))}>{stories.map((s,n)=><option key={s.title} value={n}>{n+1} · {s.title}</option>)}</select>
  <div className="ozGrid">
- <div className="ozChat"><div className="ozBar"><i>{initials}</i><div><strong>{story.patient}</strong><small>Paciente fictício · {story.area}</small></div><em>{playing?'Em curso':'Pausado'}</em></div>
+ <div className="ozChat"><div className="ozBar"><i>{initials}</i><div><strong>{story.patient}</strong><small>{story.id==='suporte'?'Equipe fictícia':'Paciente fictício'} · {story.area}</small></div><em>{playing?'Em curso':'Pausado'}</em></div>
  <div className="ozStage"><span>{stages[stage]}</span><span>{status}</span></div>
  <div className="ozFeed" role="log" aria-label="Conversa simulada" aria-live="off" tabIndex={0} ref={feed}>
  {events.slice(0,index+1).map((e,i)=><div key={scenario+'-'+i} className={e[2]===user?'sent':'received'}><small>{e[2]===user?story.patient:e[2]} · {e[1]}</small><div>{e[3]}</div></div>)}</div>
  <div className="ozFoot"><Bot size={20}/>{!playing?'Simulação em pausa':last?'Próximo cenário: '+stories[(scenario+1)%stories.length].title:'Próxima mensagem automática'}<span>{index+1} / {events.length}</span></div>
  <progress aria-label="Progresso do cenário" value={index+1} max={events.length}/></div>
- <div className="ozSide"><div className="ozTicket"><small>AGENDA VIRTUAL</small><strong>{stage>=2?story.slot:scenario===1?'Quinta · 11:00':'Aguardando confirmação'}</strong>
+ <div className="ozSide"><div className="ozTicket"><small>{story.panel||'AGENDA VIRTUAL'}</small><strong>{story.panel?status:stage>=2?story.slot:scenario===1?'Quinta · 11:00':'Aguardando confirmação'}</strong>
  <div><UserRound/>{story.doctor}</div><div><Building2/>{story.place}</div></div>
- <div className="ozTimeline"><h2>Jornada do paciente</h2>
+ <div className="ozTimeline"><h2>{story.title}</h2>
  {stages.map((title,n)=>{const Icon=icons[n];return <button key={title} className={n===stage?'active':n<stage?'done':''} aria-current={n===stage?'step':undefined} onClick={()=>step(events.findIndex(e=>e[0]===n))}><i>{n<stage||n===5&&last?<Check/>:<Icon/>}</i><div>{title}{n===stage&&<small>{status}</small>}</div></button>})}</div></div>
  </div></main></div>
 }
