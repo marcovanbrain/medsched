@@ -2,7 +2,7 @@ FROM node:26-slim AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
-COPY index.html main.tsx style.css Office.tsx office.css ./
+COPY index.html main.tsx style.css Office.tsx office.css Simulation.tsx simulation.css ./
 RUN npx vite build
 FROM python:3.14-slim
 WORKDIR /app
