@@ -76,5 +76,7 @@ def change(data: Change, request: Request):
             raise HTTPException(409)
     return {"ok": True}
 
+from office import router
+app.include_router(router)
 app.mount("/", StaticFiles(directory="dist", html=True))
 

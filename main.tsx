@@ -2,6 +2,7 @@ import React,{useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 const HeartPulse=()=> <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="currentColor"/><path d="M5 13h5l2-6 3 12 2-6h4" stroke="white" strokeWidth="2" fill="none"/></svg>
 import './style.css'
+import Office from './Office'
 type Slot={id:string,doctor:string,specialty:string,day:string,time:string,booked:boolean}
 const date=(day:string)=>new Date(day+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'})
 function App(){
@@ -14,7 +15,7 @@ if(!confirm((s.booked?'Cancelar':'Confirmar')+' consulta fictícia com '+s.docto
 lock(true)
 try{const r=await fetch('/api/agenda',{method:'POST',headers:{'Content-Type':'application/json','X-Medsched':'demo'},body:JSON.stringify({id:s.id,book:!s.booked})});if(!r.ok)throw Error();await load(s.booked?'Consulta cancelada.':'Consulta marcada. Confira em Minhas consultas.')}catch{await load('Verifique suas consultas antes de repetir a operação.')}finally{lock(false)}}
 const booked=slots.filter(s=>s.booked).sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time))
-return <><header><b><HeartPulse/> MedSched</b><small>Ambiente de demonstração</small></header><main>
+return <><header><b><HeartPulse/> MedSched</b><a className="officeLink" href="?gestao">Área de gestão →</a></header><main>
 <nav>{['Agendar','Minhas consultas ('+booked.length+')'].map((t,i)=><button key={t} aria-pressed={mine===!!i} onClick={()=>{view(!!i);say('')}}>{t}</button>)}</nav>
 <h1>{mine?'Minhas consultas':'Encontre um horário'}</h1>
 <p>Agenda fictícia e individual para testes. Horários de Brasília.</p>
@@ -23,6 +24,6 @@ return <><header><b><HeartPulse/> MedSched</b><small>Ambiente de demonstração<
 <label>Especialidade <select value={filter} onChange={e=>choose(e.target.value)}><option value="">Todas</option>{[...new Set(slots.map(s=>s.specialty))].map(x=><option key={x}>{x}</option>)}</select></label>
 <section>{[...new Set(slots.map(s=>s.day))].map(d=><button key={d} aria-pressed={d===day} onClick={()=>select(d)}>{date(d)}</button>)}</section>
 {[...new Set(slots.filter(s=>!filter||s.specialty===filter).map(s=>s.doctor))].map(doc=>{const list=slots.filter(s=>s.doctor===doc&&s.day===day);return <article key={doc}><strong>{doc}</strong><p>{list[0]?.specialty}</p><small> Unidade Centro · Presencial</small><section>{list.map(s=><button key={s.id} disabled={busy||s.booked} onClick={()=>change(s)}>{s.time}{s.booked?' ✓':''}</button>)}</section></article>})}</>}</main></>}
-createRoot(document.getElementById('root')!).render(<App/>)
+createRoot(document.getElementById('root')!).render(location.search.includes('gestao')?<Office/>:<App/>)
 
 

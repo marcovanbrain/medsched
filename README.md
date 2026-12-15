@@ -1,4 +1,14 @@
 # medsched
+
+## Gestão em homologação
+
+Em /?gestao, escolha Criar clínica. Use apenas dados fictícios. Cada inscrição cria um espaço independente. Escolha um identificador novo e uma senha exclusiva de pelo menos 12 caracteres. Adicione a chave manual em um autenticador TOTP de 6 dígitos e período de 30 segundos. Não compartilhe a chave. Aguarde um novo código se tiver acabado de usá-lo. Ainda não há recuperação de conta.
+
+Cadastre unidade, especialidade, médico e paciente. Em Recepção, selecione paciente e médico para registrar uma chegada espontânea. A fila permite iniciar e concluir. Atualizar busca alterações feitas por outras pessoas. Em Equipe e acessos, crie um convite individual de uma hora. Médico e paciente exigem vínculo com o cadastro correspondente. A pessoa entra pelo mesmo endereço em Usar convite e configura seu próprio autenticador.
+
+O administrador gerencia a organização de teste. Recepção inclui pacientes e registra chegadas. Enfermagem acompanha e movimenta a fila. Médico vê seus atendimentos. Paciente vê a própria fila. Suporte consulta os cadastros operacionais sem acesso a pacientes. A sessão expira após 15 minutos sem chamadas ou 8 horas totais.
+
+Execute python test_office.py após a compilação, sem DATABASE_URL. Os testes usam uma base SQLite temporária. A agenda pública continua independente dos cadastros. Este protótipo usa um documento versionado por clínica, controle de tentativas em memória e segredo TOTP armazenado no banco. Antes de uso real, implementar proteção criptográfica das chaves, recuperação e revogação de acesso, gestão de retenção, revisão clínica e de segurança, testes de carga e migração de dados. Não inserir dados reais.
 MedSched — Plataforma inteligente de gestão de atendimento médico, integrando agendamento, atendimento clínico, gestão operacional, telemedicina e inteligência artificial.
 
 ## Agenda de homologação
