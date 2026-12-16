@@ -1,5 +1,11 @@
 # medsched
 
+## Demonstração 360°
+
+Use /?demo para explorar a clínica fictícia ou /?demo&tour para alternar oito painéis automaticamente. O relógio simula 15/12/2026 a partir de 09h44. Cada dois segundos representam um minuto a 1×. A simulação pausa às 18h. Use Restaurar dados para reiniciar o dia e descartar alterações. Os 2.000 registros cobrem 6 a 25 de dezembro. As demais datas do calendário não têm consultas.
+
+Os sete perfis são perspectivas da mesma base sintética em memória. Não constituem autorização, login ou vínculo com dados da área de gestão. Não são realizadas chamadas, cobranças ou notificações externas. As alterações se perdem ao recarregar. Os relatórios em Agenda e Financeiro são montados localmente com os filtros ativos. O cálculo de espera usa a duração programada do check-in até a triagem. Os repasses são 35% por consulta concluída, arredondados por atendimento. Teste com node demo/test.mjs e npm run build.
+
 ## Gestão em homologação
 
 Em /?gestao, escolha Criar clínica. Use apenas dados fictícios. Cada inscrição cria um espaço independente. Escolha um identificador novo e uma senha exclusiva de pelo menos 12 caracteres. Adicione a chave manual em um autenticador TOTP de 6 dígitos e período de 30 segundos. Não compartilhe a chave. Aguarde um novo código se tiver acabado de usá-lo. Ainda não há recuperação de conta.

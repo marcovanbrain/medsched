@@ -1,0 +1,55 @@
+.lab360{--bg:#f4f7f9;--card:#fff;--line:#dfe8ea;--ink:#173445;--muted:#536d7b;--green:#087b70;--tint:#c4e8df;--soft:#eaf6f1;min-height:100dvh;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:216px minmax(0,1fr);font:14px/1.45 system-ui,sans-serif}
+.lab360.night360{--bg:#0c2029;--card:#152e39;--line:#294854;--ink:#edf7f8;--muted:#b1c9d3;--green:#77dac6;--tint:#305754;--soft:#1f4644;color-scheme:dark}
+.lab360 aside{position:sticky;top:0;height:100dvh;background:#0a3239;color:#f3fbfa;padding:24px 15px;overflow:auto;scrollbar-width:thin;scrollbar-color:#476769 transparent}
+.lab360 aside a,.lab360 .brand360{display:flex;align-items:center;gap:10px;color:#c6f6ea;text-decoration:none;font-weight:600;padding:8px 12px}
+.lab360 .brand360{font-size:23px;color:white;letter-spacing:-.8px;padding-top:0}
+.lab360 .brand360 svg{color:#70e3c4;width:30px;height:30px}
+.lab360 aside>small{color:#9ac7c5;font-size:10px;letter-spacing:1.6px;margin:0 12px 20px}
+.lab360 aside label{margin:0 0 16px;font-size:12px;color:#c8e5df}
+.lab360 aside select{width:100%;margin-top:6px;background:#194851;border:1px solid #3c656d;color:white;font-size:14px}
+.lab360 nav{display:flex;flex-direction:column;gap:3px;margin-bottom:20px}
+.lab360 button,.lab360 select,.lab360 input{font:inherit;line-height:1.3;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:9px 12px;min-height:40px;max-width:100%}
+.lab360 button,.lab360 .clock360,.lab360 .find360,.lab360 .title360,.lab360 .toolbar360,.lab360 .tools360,.lab360 .tags360,.lab360 .cardHead,.lab360 .tile360>div,.lab360 .person360,.lab360 .toast360{display:flex;align-items:center;gap:9px}
+.lab360 button{cursor:pointer;font-weight:550;transition:background .15s}
+.lab360 button:hover{background:var(--soft);color:var(--green)}
+.lab360 button[aria-pressed=true],.lab360 .accent360{background:#087165;color:#fff;border-color:transparent}
+.lab360 nav button{background:none;color:#cce0e2;border:none;text-align:left;gap:12px;padding:9px 12px;min-height:39px}
+.lab360 nav button:hover{background:#17464d;color:white}
+.lab360 nav button[aria-pressed=true]{background:#b7efdc;color:#0a3b3b}
+.body360{min-width:0}.lab360 .toolbar360{background:var(--card);border-bottom:1px solid var(--line);padding:13px 3%;justify-content:space-between;flex-wrap:wrap}
+.lab360 .clock360{font-weight:650;font-variant-numeric:tabular-nums}
+.clock360 span{width:9px;height:9px;border-radius:20px;background:#c88d3f}.clock360 .pulse360{background:#16a381;box-shadow:0 0 0 4px #1c9c7e22}
+.lab360 .tools360,.lab360 .tags360{flex-wrap:wrap;gap:6px}.toolbar360 button svg{width:17px;height:17px}
+.lab360 main{padding:26px 3% 55px;max-width:1540px;width:100%;margin:auto}
+.lab360 .title360,.lab360 .cardHead,.lab360 .person360,.lab360 .toast360{justify-content:space-between;flex-wrap:wrap}
+.lab360 .title360{margin-bottom:20px}.lab360 h1,.lab360 h2,.lab360 h3{margin:0;font-weight:670;letter-spacing:-.5px}
+.lab360 h1{font-size:30px}.lab360 h2{font-size:17px}.lab360 p,.lab360 small{font-size:13px;color:var(--muted);margin:5px 0 0;display:block}
+.lab360 b{display:block;font-size:inherit;color:var(--ink);font-weight:650}
+.tiles360,.pair360,.split360{display:grid;gap:16px;margin-bottom:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pair360{grid-template-columns:repeat(2,minmax(0,1fr))}.split360{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}
+.card360,.tile360,.modal360{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px;box-shadow:0 3px 7px #102a3d03;min-width:0}
+.lab360 .card360+.card360{margin-top:14px}.lab360 .pair360>.card360,.lab360 .split360>.card360{margin:0}
+.lab360 .tile360>div{color:var(--muted);font-size:13px;font-weight:550}.tile360 svg{color:var(--green)}
+.lab360 .tile360>b{font-size:clamp(22px,2.1vw,33px);letter-spacing:-1px;margin:10px 0 0;line-height:1.25}.tile360 small{font-size:12px}
+.lab360 .cardHead{margin-bottom:15px;min-height:36px}.lab360 .cardHead button{color:var(--green);font-size:13px}
+.graph360{display:flex;align-items:flex-end;justify-content:space-evenly;gap:8px;text-align:center;margin:8px 0 18px}
+.graph360>div{flex:1;min-width:0}.graph360 svg{display:block;height:134px;width:100%;margin:auto}.graph360 b,.lab360 .graph360 small{font-size:12px}
+.lab360 progress{width:100%;height:10px;margin:10px 0;border:none;accent-color:var(--green);border-radius:6px;overflow:hidden;background:var(--soft)}
+.lab360 progress::-webkit-progress-bar{background:var(--soft)}.lab360 progress::-webkit-progress-value{background:var(--green);border-radius:6px}
+.bars360>div{display:grid;grid-template-columns:minmax(96px,1fr) minmax(40px,1fr) auto;gap:15px;align-items:center;margin:6px 0;font-size:13px}
+.feed360>div{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:10px 0}.feed360 time,.lab360 .row360 time{font-variant-numeric:tabular-nums;font-weight:650;color:var(--green)}.feed360 b{font-size:13px}.lab360 .feed360 small,.lab360 .row360 small{margin:2px 0 0;font-size:12px}
+.lab360 button.row360,.lab360 .person360{display:flex;width:100%;text-align:left;align-items:center;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 3px;gap:15px;font-size:13px;overflow-wrap:anywhere}
+.lab360 .row360 span{flex:1}.lab360 .row360 .wide360{flex:1}.lab360 .row360 time{width:46px}
+.lab360 em{display:inline-block;color:var(--green);font-style:normal;font-size:12px;font-weight:600;border-radius:20px;background:var(--soft);padding:5px 9px}
+.lab360 em[data-phase="2"],.lab360 em[data-phase="3"]{color:#885214;background:#fff1cc}.lab360 em[data-phase="4"]{background:#dfeaff;color:#294c99}.lab360 em[data-phase="6"],.lab360 em[data-phase="7"]{background:#fce3e1;color:#943b34}
+.lab360 .find360{flex:1;min-width:min(245px,100%);border:1px solid var(--line);padding-left:12px;border-radius:10px;margin:12px 0}.lab360 .find360 input{border:0;width:100%;min-width:0}
+.calendar360{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:16px 0}
+.lab360 .calendar360 button{flex-direction:column;gap:1px;padding:6px}.lab360 .calendar360 small{color:inherit;margin:0;font-size:11px}
+.lab360 .tv360{background:#09363f;color:white;padding:5%;border-radius:24px;font-size:clamp(19px,2.6vw,40px)}.lab360 .tv360 strong{font-size:1.4em;color:#9af2d6;margin-right:10%}.lab360 .tv360 p,.lab360 .tv360 small{color:white;font-size:20px}.tv360>div{padding:16px 0;border-bottom:1px solid #457079}
+.lab360 .toast360,.memo360,.virtual360{background:var(--soft);border-radius:12px;padding:15px;margin:12px 0}
+.lab360 .shade360{position:fixed;inset:0;background:#0d2337a6;z-index:30;display:grid;place-items:center;padding:14px}
+.modal360{width:min(490px,100%);max-height:90dvh;overflow:auto;padding:26px}.lab360 .modal360 h2{font-size:26px;margin-bottom:10px}.lab360 .modal360 p{margin:10px 0 16px}.modal360 h3{margin-top:14px}
+.lab360 .virtual360{background:#0e414b;color:white;text-align:center;padding:22px}.lab360 .virtual360 b,.lab360 .virtual360 p{color:white}.virtual360 button{margin:auto}
+@media(max-width:1150px){.tiles360{grid-template-columns:1fr 1fr}.split360{grid-template-columns:1fr}.lab360 .row360 .wide360{display:none}.lab360 .split360 .card360+.card360{margin:0}}
+@media(max-width:880px){.lab360{display:block}.lab360 aside{position:static;height:auto;padding:10px 14px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}.lab360 aside>small{display:none}.lab360 aside label{margin:0;font-size:0}.lab360 aside select{margin:0;width:auto;max-width:175px}.lab360 aside a{padding:4px;font-size:13px}.lab360 aside .brand360{font-size:19px}.lab360 nav{flex-direction:row;overflow:auto;width:100%;margin:0;order:5;scrollbar-width:thin}.lab360 nav button{flex:none}.lab360 main{padding:16px 12px 34px}.lab360 .toolbar360{padding:10px 14px}.lab360 .toolbar360 button{padding:9px}.pair360{grid-template-columns:1fr}.lab360 h1{font-size:25px}.lab360 .tiles360,.pair360,.split360{gap:9px}.lab360 .tile360,.lab360 .card360{padding:13px}.lab360 .tile360 b{font-size:21px}.lab360 .card360+.card360{margin-top:9px}.lab360 button.row360{gap:5px}.lab360 .row360>svg{display:none}.lab360 .row360 em{font-size:11px}.lab360 .calendar360 button{padding:5px 0}.lab360 .calendar360 small{font-size:10px}.lab360 .tools360 select{max-width:100%}.lab360 .graph360{gap:4px}}
+@media(max-width:500px){.lab360 .title360 select{font-size:12px;padding:9px 6px}.lab360 aside a:not(.brand360){display:none}.lab360 .tile360>div{font-size:12px;gap:4px}.lab360 .row360 small{font-size:11px}.lab360 .toolbar360{justify-content:center}.lab360 .toolbar360 button{min-width:40px;justify-content:center}.lab360 .title360{gap:12px}.lab360 .calendar360 small{font-size:0}.lab360 .calendar360 small:before{content:'•';font-size:12px}.lab360 .title360 .tools360{min-width:0}.lab360 .calendar360{gap:3px}}

@@ -4,6 +4,7 @@ const HeartPulse=()=> <svg width="26" height="26" viewBox="0 0 26 26" aria-hidde
 import './style.css'
 import Office from './Office'
 import Simulation from './Simulation'
+const Demo=React.lazy(()=>import('./demo/Demo'))
 type Slot={id:string,doctor:string,specialty:string,day:string,time:string,booked:boolean}
 const date=(day:string)=>new Date(day+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'})
 function App(){
@@ -20,13 +21,13 @@ return <><header><b><HeartPulse/> MedSched</b><a className="officeLink" href="?g
 <nav>{['Agendar','Minhas consultas ('+booked.length+')'].map((t,i)=><button key={t} aria-pressed={mine===!!i} onClick={()=>{view(!!i);say('')}}>{t}</button>)}</nav>
 <h1>{mine?'Minhas consultas':'Encontre um horário'}</h1>
 <p>Agenda fictícia e individual para testes. Horários de Brasília.</p>
-<a className="officeLink" href="?simulacao">Assistir ao atendimento virtual →</a>
+<section><a className="officeLink" href="?demo">Clínica virtual 360° →</a><a className="officeLink" href="?simulacao">Assistir ao atendimento virtual →</a></section>
 <div role="status">{msg}</div>
 {mine?booked.length?booked.map(s=><article key={s.id}><strong>{s.doctor} · {s.specialty}</strong><p>{date(s.day)} às {s.time}</p><button disabled={busy} onClick={()=>change(s)}>Cancelar consulta</button></article>):<p>Você ainda não marcou nenhuma consulta.</p>:<>
 <label>Especialidade <select value={filter} onChange={e=>choose(e.target.value)}><option value="">Todas</option>{[...new Set(slots.map(s=>s.specialty))].map(x=><option key={x}>{x}</option>)}</select></label>
 <section>{[...new Set(slots.map(s=>s.day))].map(d=><button key={d} aria-pressed={d===day} onClick={()=>select(d)}>{date(d)}</button>)}</section>
 {[...new Set(slots.filter(s=>!filter||s.specialty===filter).map(s=>s.doctor))].map(doc=>{const list=slots.filter(s=>s.doctor===doc&&s.day===day);return <article key={doc}><strong>{doc}</strong><p>{list[0]?.specialty}</p><small> Unidade Centro · Presencial</small><section>{list.map(s=><button key={s.id} disabled={busy||s.booked} onClick={()=>change(s)}>{s.time}{s.booked?' ✓':''}</button>)}</section></article>})}</>}</main></>}
 const params=new URLSearchParams(location.search)
-createRoot(document.getElementById('root')!).render(params.has('simulacao')?<Simulation/>:params.has('gestao')?<Office/>:<App/>)
+createRoot(document.getElementById('root')!).render(params.has('demo')?<React.Suspense fallback={<main>Preparando clínica virtual…</main>}><Demo/></React.Suspense>:params.has('simulacao')?<Simulation/>:params.has('gestao')?<Office/>:<App/>)
 
 
