@@ -4,8 +4,9 @@ export const plans=['Particular','Plano Aurora','Rede Solar','Saúde Viva'],serv
 const names='Ana Bruno Clara Diego Elisa Felipe Gabriela Hugo Iara João Karina Lucas Marta Nilo Olívia Paulo Rita Samuel Tânia Vítor Yara Caio Luísa Rafael Bia'.split(' ')
 const surnames='Santos Pereira Duarte Ferreira Matos Freitas Ramos Melo Costa Barros Dias Lima Barbosa Alves Rocha Pinto Nunes Souza Silva Martins'.split(' ')
 export const people=surnames.flatMap(s=>names.map(n=>n+' '+s))
-export const doctors=Array.from({length:30},(_,i)=>({name:(i%2?'Dr. ':'Dra. ')+people[i*3+12],unit:Math.floor(i/6),area:specialties[i%15]}))
-export const nurses=Array.from({length:10},(_,i)=>({name:people[375+i],unit:Math.floor(i/2)}))
+const teamNames='Helena Rafael Marina Caio Clara Gabriel Marta Bruno Fernanda Luiz Joana Vinícius Lívia Henrique Luana Eduardo Beatriz Luís Rafaela André Camila Danilo Flávia Fábio Alice Murilo Letícia Marcos Diana Carlos'.split(' ')
+export const doctors=teamNames.map((name,i)=>({name:(i%2?'Dr. ':'Dra. ')+name+' '+surnames[(i*7+8)%20],unit:Math.floor(i/6),area:specialties[i%15]}))
+export const nurses='Lara Nélio Amanda Leandro Vânia Gustavo Cecília Marcelo Paula Ricardo'.split(' ').map((name,i)=>({name:name+' '+surnames[i+4],unit:Math.floor(i/2)}))
 export const statuses=['Agendada','Confirmada','Na fila','Triagem','Em consulta','Concluída','Faltou','Cancelada']
 export const today=15,startTime=584
 export function time(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
